@@ -44,6 +44,9 @@ const runTest = async () => {
             const data = response.data;
             console.log(`Response (${duration}ms):`);
             console.log(`- Reply: "${data.reply}"`);
+            console.log(`- Scam Detected: ${data.scamDetected}`);
+            console.log(`- Engagement: ${JSON.stringify(data.engagementMetrics)}`);
+            console.log(`- Extracted: ${JSON.stringify(data.extractedIntelligence)}`);
 
             // Verify expectations
             if (data.status !== "success") {

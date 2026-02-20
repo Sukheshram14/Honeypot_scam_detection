@@ -224,19 +224,30 @@ app.post('/api/chat', authenticate, async (req, res) => {
         sessionData.agentNotes = `${sessionData.metrics.reason} [Score: ${sessionData.metrics.score}]`;
         sessionData.lastInteraction = new Date();
 
-        // 6. Response - STRICTLY matching Spec Section 8 (SENT IMMEDIATELY)
-        console.log(`[Response] Sending Reply: "${replyText}"`); // Explicit Console Log
-        res.json({
+        // 6. Response - Updated to match Hackathon Tester expectations
+        const engagementDurationSeconds = Math.floor((new Date() - (sessionData.createdAt || new Date())) / 1000);
+
+        const responseData = {
             status: "success",
-            reply: replyText
-        });
+            reply: replyText,
+            scamDetected: sessionData.scamDetected,
+            extractedIntelligence: sessionData.extractedIntelligence,
+            engagementMetrics: {
+                totalMessagesExchanged: sessionData.conversationHistory.length,
+                engagementDurationSeconds: engagementDurationSeconds
+            },
+            agentNotes: sessionData.agentNotes
+        };
+
+        console.log(`[Response] Sending Reply: "${replyText}"`);
+        res.json(responseData);
 
         // 7. Background Tasks (Fire-and-Forget)
         (async () => {
             try {
                 // Mandatory Final Result Callback
                 if (sessionData.scamDetected) {
-                    const engagementDurationSeconds = Math.floor((new Date() - sessionData.createdAt) / 1000);
+                    const engagementDurationSeconds = Math.floor((new Date() - (sessionData.createdAt || new Date())) / 1000);
                     sessionData.metrics.engagementDurationSeconds = engagementDurationSeconds;
 
                     const reportPayload = {

@@ -6,7 +6,7 @@
 const PATTERNS = {
     upiIds: /[a-zA-Z0-9.\-_]{2,256}@(paytm|ybl|okaxis|oksbi|axl|ibl|upi|okhdfcbank|okicici|barodampay|idbi|aubank|axisbank|bandhan|federal|hdfcbank|icici|indus|kbl|kotak|paywiz|rbl|sbi|sc|sib|uco|unionbank|yesbank)/gi,
     bankAccounts: /\b\d{9,18}\b/g,
-    phoneNumbers: /(?:\+91[\-\s]?)?[6-9]\d{9}\b/g,
+    phoneNumbers: /(?:\+91[\-\s]?)?[6-9]\d{1,4}[\-\s]?\d{1,4}[\-\s]?\d{3,4}\b/g,
     phishingLinks: /https?:\/\/(?:www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b(?:[-a-zA-Z0-9()@:%_\+.~#?&//=]*)/gi,
     emailAddresses: /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/gi,
     keywords: [
